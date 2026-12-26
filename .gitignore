@@ -1,0 +1,11 @@
+# 子项目各自维护独立 GitHub 仓库，不纳入根导航仓库
+/head/
+/server/
+# .github/modernize 是本地自动化工具的运行时文件
+/.github/modernize/
+node_modules/
+.wrangler/
+.dev.vars
+*.log
+.DS_Store
+Thumbs.db
