@@ -1,15 +1,15 @@
 # mc.ohtoai.top
 
-OhtoAi 的 Minecraft 相关站点导航页，纯静态页面，部署在 **Cloudflare Workers Static Assets** 上，绑定根域名 `mc.ohtoai.top`。
+OhtoAi 的 Minecraft 相关站点导航页，纯静态页面，通过 **Cloudflare Pages 直接连接本仓库** 自动部署，绑定域名 `mc.ohtoai.top`。
 
 ![mc.ohtoai.top](docs/home.png)
 
 ## 内容
 
 - `public/index.html`：导航页
-- `public/styles.css`：样式（自动跟随系统明暗主题、直角风格、移动端适配）
+- `public/styles.css`：样式（跟随系统明暗主题、直角风格、移动端适配）
 - `public/favicon.svg`、`public/_headers`、`public/robots.txt`
-- `wrangler.jsonc`：Workers Static Assets 配置与 `mc.ohtoai.top` 自定义域名
+- `wrangler.worker.jsonc`：旧版 Worker 部署配置（保留用于回滚，不再参与 Pages 构建）
 
 导航入口：
 
@@ -18,21 +18,29 @@ OhtoAi 的 Minecraft 相关站点导航页，纯静态页面，部署在 **Cloud
 | MC 服务器状态 | <https://server.mc.ohtoai.top/> |
 | 自定义头颅生成器 | <https://head.mc.ohtoai.top/> |
 
-## 本地开发
+## 部署
+
+Pages 项目连接 GitHub 仓库 `ohto-ai/mc.ohtoai.top`，`main` 分支推送即自动构建部署：
+
+- 构建命令：留空
+- 输出目录：`public`
+
+也可手动上传预览：
+
+```bash
+npx wrangler pages deploy public --project-name mc-ohtoai-top
+```
+
+## 回滚到 Worker（可选）
+
+旧版 Worker 配置改名保留为 `wrangler.worker.jsonc`，需要回滚时：
 
 ```bash
 npm install
-npm run dev      # http://127.0.0.1:8787
-```
-
-## 部署
-
-```bash
-npx wrangler login
 npm run deploy
 ```
 
-`wrangler.jsonc` 已声明 `mc.ohtoai.top` 自定义域名，部署时会自动绑定。页面全部由 Static Assets 直接返回，不消耗 Worker 请求额度。
+再把 `mc.ohtoai.top` 的自定义域名从 Pages 项目移回 Worker `mc-ohtoai-top` 即可。
 
 ## 仓库说明
 

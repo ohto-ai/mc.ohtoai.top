@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "mc.ohtoai.top navigation page for OhtoAi Minecraft tools and server status.",
+  "description": "mc.ohtoai.top navigation page; deployed on Cloudflare Pages from this repository (legacy Worker config kept for rollback).",
   "scripts": {
-    "dev": "wrangler dev --port 8787 --ip 127.0.0.1",
-    "deploy": "wrangler deploy"
+    "dev": "wrangler dev --config wrangler.worker.jsonc --port 8787 --ip 127.0.0.1",
+    "deploy": "wrangler deploy --config wrangler.worker.jsonc"
   },
   "devDependencies": {
     "wrangler": "~4.170.0"
